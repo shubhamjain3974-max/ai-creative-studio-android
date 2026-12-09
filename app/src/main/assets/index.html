@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111827">
+<title>AI Creative Studio</title>
+<style>
+:root{--bg:#0b1020;--panel:#151d31;--panel2:#1c2740;--text:#f7f8fc;--muted:#aab4ca;--accent:#8b7cff;--accent2:#36cfc9;--line:#2d3852}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#10172b,#090d18 70%);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+.app{max-width:520px;margin:auto;padding:18px 16px 36px}.top{display:flex;align-items:center;justify-content:space-between;margin:4px 0 22px}.brand{display:flex;align-items:center;gap:11px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-size:22px}.brand h1{font-size:18px;margin:0}.brand p{font-size:11px;color:var(--muted);margin:2px 0 0}.credit{border:1px solid var(--line);border-radius:20px;padding:8px 11px;color:#d8d2ff;font-size:12px}
+.hero{padding:21px;border:1px solid #34405d;border-radius:22px;background:radial-gradient(circle at 90% 0%,#3d3475 0,transparent 43%),linear-gradient(135deg,#1c2740,#151b30);margin-bottom:20px}.eyebrow{color:#bcb4ff;font-size:11px;text-transform:uppercase;letter-spacing:1.4px;font-weight:700}.hero h2{font-size:25px;line-height:1.15;margin:8px 0}.hero p{color:var(--muted);line-height:1.45;margin:0;font-size:13px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:18px 0}.tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:13px 10px;border-radius:15px;font-weight:700;cursor:pointer}.tab.active{background:#29284d;border-color:#8277ff;color:white}.section{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:16px;margin:12px 0}.section h3{margin:0 0 5px;font-size:15px}.hint{font-size:12px;color:var(--muted);line-height:1.4;margin:0 0 13px}.upload{border:1.5px dashed #596783;border-radius:15px;padding:15px;text-align:center;background:#111a2c;cursor:pointer;display:block;min-height:105px}.upload input{display:none}.upload .ico{font-size:25px}.upload strong{display:block;font-size:13px;margin:5px 0}.upload small{color:var(--muted);font-size:11px}.previews{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}.preview{position:relative;width:94px;height:94px;border-radius:12px;overflow:hidden;background:#0b1020;border:1px solid var(--line)}.preview img,.preview video{width:100%;height:100%;object-fit:cover}.preview span{position:absolute;bottom:0;left:0;right:0;background:#000b;padding:4px;font-size:10px;text-align:center}
+textarea{width:100%;min-height:105px;resize:vertical;border:1px solid var(--line);border-radius:13px;background:#10182a;color:white;padding:12px;font:13px system-ui;outline:none}textarea:focus{border-color:var(--accent)}.chips{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.chip{border:1px solid var(--line);background:#202b43;color:#cbd4e7;border-radius:20px;padding:7px 10px;font-size:11px;cursor:pointer}
+.primary{width:100%;border:0;border-radius:14px;padding:15px;background:linear-gradient(100deg,#8577ff,#5d8eff);color:white;font-weight:800;font-size:14px;cursor:pointer;margin-top:10px}.primary:active{transform:scale(.99)}.secondary{border:1px solid var(--line);background:#202b43;color:white;border-radius:12px;padding:10px 13px;cursor:pointer}
+.note{font-size:11px;color:var(--muted);line-height:1.5;margin:12px 2px}.result{display:none;border:1px solid #3c5270;background:#132337;border-radius:14px;padding:13px;margin-top:13px;font-size:12px;line-height:1.5}.result.show{display:block}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:17px}.step{background:#141d30;border:1px solid var(--line);border-radius:12px;padding:11px 8px;text-align:center}.step b{display:block;font-size:11px}.step span{font-size:10px;color:var(--muted)}.footer{display:flex;justify-content:space-between;color:#8490a8;font-size:10px;margin-top:23px}
+.hidden{display:none!important}
+@media(min-width:520px){.app{padding-top:26px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand"><div class="logo">✦</div><div><h1>AI Creative Studio</h1><p>Make your ideas move</p></div></div>
+    <button class="secondary" id="settingsBtn" type="button" style="border-radius:50%;width:38px;height:38px;padding:0;font-size:16px">⚙</button>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">Your AI creation space</div>
+    <h2>Create images and videos<br>from your references.</h2>
+    <p>Upload reference media, add your instructions, and prepare a creation request.</p>
+  </section>
+
+  <div class="tabs" role="tablist">
+    <button class="tab active" id="imageTab" type="button">▧ Image Creator</button>
+    <button class="tab" id="videoTab" type="button">▷ Video Creator</button>
+  </div>
+
+  <main id="imageMode">
+    <section class="section">
+      <h3>01 · Target style image</h3>
+      <p class="hint">Upload the image whose outfit, pose, background, lighting or composition you want to recreate.</p>
+      <label class="upload"><input id="targetImage" type="file" accept="image/*"><div class="ico">＋</div><strong>Upload target reference</strong><small>JPG, PNG or WEBP</small></label>
+      <div class="previews" id="targetPreview"></div>
+    </section>
+    <section class="section">
+      <h3>02 · Character reference image</h3>
+      <p class="hint">Upload the person whose face and appearance should be used in the generated image.</p>
+      <label class="upload"><input id="characterImage" type="file" accept="image/*"><div class="ico">＋</div><strong>Upload character image</strong><small>JPG, PNG or WEBP</small></label>
+      <div class="previews" id="characterPreview"></div>
+    </section>
+    <section class="section">
+      <h3>03 · Additional instructions <span style="color:#9ea8bd;font-weight:400">(optional)</span></h3>
+      <textarea id="imagePrompt" placeholder="Example: Use the face and figure from image 2. Match the dress, pose and park background from image 1. Keep facial identity and body proportions natural."></textarea>
+      <div class="chips"><button class="chip" data-target="imagePrompt" data-prompt="Preserve the character's facial identity and natural proportions.">Preserve face</button><button class="chip" data-target="imagePrompt" data-prompt="Match the reference outfit, pose and background closely.">Match style</button><button class="chip" data-target="imagePrompt" data-prompt="Create a realistic, high-detail photograph with natural lighting.">Photorealistic</button></div>
+    </section>
+    <label style="display:flex;gap:9px;align-items:flex-start;font-size:12px;color:var(--muted);margin:14px 2px">
+      <input type="checkbox" id="imageConsent" style="margin-top:3px">
+      <span>I own these images or have the right and consent to use them this way.</span>
+    </label>
+    <button class="primary" id="imageSubmit">✦ Create image</button>
+    <div class="result" id="imageResult" aria-live="polite"></div>
+  </main>
+
+  <main id="videoMode" class="hidden">
+    <section class="section">
+      <h3>01 · Video reference</h3>
+      <p class="hint">Upload the video to use as the movement, timing, camera and background reference.</p>
+      <label class="upload"><input id="referenceVideo" type="file" accept="video/*"><div class="ico">＋</div><strong>Upload reference video</strong><small>MP4, MOV or WEBM</small></label>
+      <div class="previews" id="videoPreview"></div>
+    </section>
+    <section class="section">
+      <h3>02 · Character image</h3>
+      <p class="hint">Upload the character whose appearance should be used in the recreated video.</p>
+      <label class="upload"><input id="videoCharacter" type="file" accept="image/*"><div class="ico">＋</div><strong>Upload character image</strong><small>JPG, PNG or WEBP</small></label>
+      <div class="previews" id="videoCharacterPreview"></div>
+    </section>
+    <section class="section">
+      <h3>03 · Additional instructions <span style="color:#9ea8bd;font-weight:400">(optional)</span></h3>
+      <textarea id="videoPrompt" placeholder="Example: Use the uploaded character in the reference video. Preserve the original movements, timing, camera angles and background. Keep the character's identity consistent."></textarea>
+      <div class="chips"><button class="chip" data-target="videoPrompt" data-prompt="Preserve the original video's movements, timing and choreography.">Keep movements</button><button class="chip" data-target="videoPrompt" data-prompt="Preserve the original background and camera framing.">Keep background</button><button class="chip" data-target="videoPrompt" data-prompt="Maintain consistent facial identity throughout every frame.">Face consistency</button></div>
+    </section>
+    <section class="section">
+      <h3>Output framing</h3>
+      <p class="hint">This model k
