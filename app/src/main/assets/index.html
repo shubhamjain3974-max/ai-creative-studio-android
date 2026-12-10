@@ -12,7 +12,7 @@
 .hero{padding:21px;border:1px solid #34405d;border-radius:22px;background:radial-gradient(circle at 90% 0%,#3d3475 0,transparent 43%),linear-gradient(135deg,#1c2740,#151b30);margin-bottom:20px}.eyebrow{color:#bcb4ff;font-size:11px;text-transform:uppercase;letter-spacing:1.4px;font-weight:700}.hero h2{font-size:25px;line-height:1.15;margin:8px 0}.hero p{color:var(--muted);line-height:1.45;margin:0;font-size:13px}
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:18px 0}.tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:13px 10px;border-radius:15px;font-weight:700;cursor:pointer}.tab.active{background:#29284d;border-color:#8277ff;color:white}.section{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:16px;margin:12px 0}.section h3{margin:0 0 5px;font-size:15px}.hint{font-size:12px;color:var(--muted);line-height:1.4;margin:0 0 13px}.upload{border:1.5px dashed #596783;border-radius:15px;padding:15px;text-align:center;background:#111a2c;cursor:pointer;display:block;min-height:105px}.upload input{display:none}.upload .ico{font-size:25px}.upload strong{display:block;font-size:13px;margin:5px 0}.upload small{color:var(--muted);font-size:11px}.previews{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}.preview{position:relative;width:94px;height:94px;border-radius:12px;overflow:hidden;background:#0b1020;border:1px solid var(--line)}.preview img,.preview video{width:100%;height:100%;object-fit:cover}.preview span{position:absolute;bottom:0;left:0;right:0;background:#000b;padding:4px;font-size:10px;text-align:center}
 textarea{width:100%;min-height:105px;resize:vertical;border:1px solid var(--line);border-radius:13px;background:#10182a;color:white;padding:12px;font:13px system-ui;outline:none}textarea:focus{border-color:var(--accent)}.chips{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.chip{border:1px solid var(--line);background:#202b43;color:#cbd4e7;border-radius:20px;padding:7px 10px;font-size:11px;cursor:pointer}
-.primary{width:100%;border:0;border-radius:14px;padding:15px;background:linear-gradient(100deg,#8577ff,#5d8eff);color:white;font-weight:800;font-size:14px;cursor:pointer;margin-top:10px}.primary:active{transform:scale(.99)}.secondary{border:1px solid var(--line);background:#202b43;color:white;border-radius:12px;padding:10px 13px;cursor:pointer}
+.primary{width:100%;border:0;border-radius:14px;padding:15px;background:linear-gradient(100deg,#8577ff,#5d8eff);color:white;font-weight:800;font-size:14px;cursor:pointer;margin-top:10px}.primary:active{transform:scale(.99)}.primary:disabled{opacity:.6}.secondary{border:1px solid var(--line);background:#202b43;color:white;border-radius:12px;padding:10px 13px;cursor:pointer}
 .note{font-size:11px;color:var(--muted);line-height:1.5;margin:12px 2px}.result{display:none;border:1px solid #3c5270;background:#132337;border-radius:14px;padding:13px;margin-top:13px;font-size:12px;line-height:1.5}.result.show{display:block}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:17px}.step{background:#141d30;border:1px solid var(--line);border-radius:12px;padding:11px 8px;text-align:center}.step b{display:block;font-size:11px}.step span{font-size:10px;color:var(--muted)}.footer{display:flex;justify-content:space-between;color:#8490a8;font-size:10px;margin-top:23px}
 .hidden{display:none!important}
 @media(min-width:520px){.app{padding-top:26px}}
@@ -52,13 +52,13 @@ textarea{width:100%;min-height:105px;resize:vertical;border:1px solid var(--line
     <section class="section">
       <h3>03 · Additional instructions <span style="color:#9ea8bd;font-weight:400">(optional)</span></h3>
       <textarea id="imagePrompt" placeholder="Example: Use the face and figure from image 2. Match the dress, pose and park background from image 1. Keep facial identity and body proportions natural."></textarea>
-      <div class="chips"><button class="chip" data-target="imagePrompt" data-prompt="Preserve the character's facial identity and natural proportions.">Preserve face</button><button class="chip" data-target="imagePrompt" data-prompt="Match the reference outfit, pose and background closely.">Match style</button><button class="chip" data-target="imagePrompt" data-prompt="Create a realistic, high-detail photograph with natural lighting.">Photorealistic</button></div>
+      <div class="chips"><button class="chip" type="button" data-target="imagePrompt" data-prompt="Preserve the character's facial identity and natural proportions.">Preserve face</button><button class="chip" type="button" data-target="imagePrompt" data-prompt="Match the reference outfit, pose and background closely.">Match style</button><button class="chip" type="button" data-target="imagePrompt" data-prompt="Create a realistic, high-detail photograph with natural lighting.">Photorealistic</button></div>
     </section>
     <label style="display:flex;gap:9px;align-items:flex-start;font-size:12px;color:var(--muted);margin:14px 2px">
       <input type="checkbox" id="imageConsent" style="margin-top:3px">
       <span>I own these images or have the right and consent to use them this way.</span>
     </label>
-    <button class="primary" id="imageSubmit">✦ Create image</button>
+    <button class="primary" id="imageSubmit" type="button">✦ Create image</button>
     <div class="result" id="imageResult" aria-live="polite"></div>
   </main>
 
@@ -78,8 +78,231 @@ textarea{width:100%;min-height:105px;resize:vertical;border:1px solid var(--line
     <section class="section">
       <h3>03 · Additional instructions <span style="color:#9ea8bd;font-weight:400">(optional)</span></h3>
       <textarea id="videoPrompt" placeholder="Example: Use the uploaded character in the reference video. Preserve the original movements, timing, camera angles and background. Keep the character's identity consistent."></textarea>
-      <div class="chips"><button class="chip" data-target="videoPrompt" data-prompt="Preserve the original video's movements, timing and choreography.">Keep movements</button><button class="chip" data-target="videoPrompt" data-prompt="Preserve the original background and camera framing.">Keep background</button><button class="chip" data-target="videoPrompt" data-prompt="Maintain consistent facial identity throughout every frame.">Face consistency</button></div>
+      <div class="chips"><button class="chip" type="button" data-target="videoPrompt" data-prompt="Preserve the original video's movements, timing and choreography.">Keep movements</button><button class="chip" type="button" data-target="videoPrompt" data-prompt="Preserve the original background and camera framing.">Keep background</button><button class="chip" type="button" data-target="videoPrompt" data-prompt="Maintain consistent facial identity throughout every frame.">Face consistency</button></div>
     </section>
     <section class="section">
       <h3>Output framing</h3>
-      <p class="hint">This model k
+      <p class="hint">This model keeps the reference video's own framing, aspect ratio and length — there is no separate output-format option to choose here.</p>
+    </section>
+    <label style="display:flex;gap:9px;align-items:flex-start;font-size:12px;color:var(--muted);margin:14px 2px">
+      <input type="checkbox" id="videoConsent" style="margin-top:3px">
+      <span>I own this video/image or have the right and consent to use them this way.</span>
+    </label>
+    <button class="primary" id="videoSubmit" type="button">▷ Create video</button>
+    <div class="result" id="videoResult" aria-live="polite"></div>
+  </main>
+
+  <div class="footer"><span>For personal use only</span><span>v0.1.0</span></div>
+</div>
+
+<script>
+(function(){
+  function byId(id){ return document.getElementById(id); }
+
+  function escapeHtml(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];
+    });
+  }
+
+  // ---- Tabs ----
+  var imageTab = byId('imageTab'), videoTab = byId('videoTab');
+  var imageMode = byId('imageMode'), videoMode = byId('videoMode');
+  imageTab.addEventListener('click', function(){
+    imageTab.classList.add('active'); videoTab.classList.remove('active');
+    imageMode.classList.remove('hidden'); videoMode.classList.add('hidden');
+  });
+  videoTab.addEventListener('click', function(){
+    videoTab.classList.add('active'); imageTab.classList.remove('active');
+    videoMode.classList.remove('hidden'); imageMode.classList.add('hidden');
+  });
+
+  // ---- Prompt chips ----
+  var chips = document.querySelectorAll('.chip');
+  for (var i = 0; i < chips.length; i++){
+    chips[i].addEventListener('click', function(){
+      var ta = byId(this.dataset.target);
+      if (!ta) return;
+      var addition = this.dataset.prompt;
+      ta.value = ta.value.trim().length ? (ta.value.trim() + ' ' + addition) : addition;
+    });
+  }
+
+  // ---- Settings ----
+  byId('settingsBtn').addEventListener('click', function(){
+    if (window.Native && Native.openSettings) Native.openSettings();
+  });
+
+  // ---- File handling ----
+  function readFileAsDataUrl(file){
+    return new Promise(function(resolve, reject){
+      var reader = new FileReader();
+      reader.onload = function(){ resolve(reader.result); };
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function mimeFromDataUrl(dataUrl){
+    var m = /^data:([^;]+);/.exec(dataUrl);
+    return m ? m[1] : 'application/octet-stream';
+  }
+
+  function wireUpload(inputId, previewId, kind){
+    var input = byId(inputId);
+    var preview = byId(previewId);
+    var stored = null;
+    input.addEventListener('change', function(){
+      var file = input.files && input.files[0];
+      preview.innerHTML = '';
+      stored = null;
+      if (!file) return;
+      readFileAsDataUrl(file).then(function(dataUrl){
+        stored = { dataUrl: dataUrl };
+        var box = document.createElement('div');
+        box.className = 'preview';
+        if (kind === 'video') {
+          box.innerHTML = '<video src="' + dataUrl + '" muted></video><span>' + escapeHtml(file.name) + '</span>';
+        } else {
+          box.innerHTML = '<img src="' + dataUrl + '"><span>' + escapeHtml(file.name) + '</span>';
+        }
+        preview.appendChild(box);
+      });
+    });
+    return { get: function(){ return stored; } };
+  }
+
+  var targetImg = wireUpload('targetImage', 'targetPreview', 'image');
+  var characterImg = wireUpload('characterImage', 'characterPreview', 'image');
+  var referenceVid = wireUpload('referenceVideo', 'videoPreview', 'video');
+  var videoCharacterImg = wireUpload('videoCharacter', 'videoCharacterPreview', 'image');
+
+  // ---- Job tracking (Native calls back into window.onJobUpdate) ----
+  var jobCounter = 0;
+  var pendingJobs = {};
+
+  function setButtonBusy(buttonId, busy){
+    var btn = byId(buttonId);
+    btn.disabled = busy;
+  }
+
+  window.onJobUpdate = function(requestId, type, payload){
+    var job = pendingJobs[requestId];
+    if (!job) return;
+    var resultEl = byId(job.resultId);
+    resultEl.classList.add('show');
+    if (type === 'progress') {
+      resultEl.innerHTML = '⏳ ' + escapeHtml(payload);
+    } else if (type === 'error') {
+      resultEl.innerHTML = '⚠️ ' + escapeHtml(payload);
+      setButtonBusy(job.buttonId, false);
+      delete pendingJobs[requestId];
+    } else if (type === 'image_result') {
+      resultEl.innerHTML = '✅ Image created and saved to your gallery.<br><img src="' + payload + '" style="width:100%;border-radius:12px;margin-top:8px">';
+      setButtonBusy(job.buttonId, false);
+      delete pendingJobs[requestId];
+    } else if (type === 'video_result') {
+      resultEl.innerHTML = '✅ Video created and saved to your gallery. Use the Play/Share dialog that just appeared.';
+      setButtonBusy(job.buttonId, false);
+      delete pendingJobs[requestId];
+    }
+  };
+
+  window.onSaved = function(inPublicGallery){
+    // Native already saved the file; nothing extra needed here.
+  };
+
+  // ---- Image submit ----
+  byId('imageSubmit').addEventListener('click', function(){
+    var resultEl = byId('imageResult');
+    var target = targetImg.get();
+    var character = characterImg.get();
+    var consent = byId('imageConsent').checked;
+    if (!target || !character) {
+      resultEl.classList.add('show');
+      resultEl.innerHTML = '⚠️ Please upload both the target style image and the character reference image.';
+      return;
+    }
+    if (!consent) {
+      resultEl.classList.add('show');
+      resultEl.innerHTML = '⚠️ Please confirm you own these images or have consent to use them.';
+      return;
+    }
+    if (!window.Native || !Native.submitImageJob) {
+      resultEl.classList.add('show');
+      resultEl.innerHTML = '⚠️ This feature only works inside the installed app.';
+      return;
+    }
+    var requestId = 'img_' + (++jobCounter) + '_' + Date.now();
+    pendingJobs[requestId] = { resultId: 'imageResult', buttonId: 'imageSubmit' };
+    setButtonBusy('imageSubmit', true);
+    resultEl.classList.add('show');
+    resultEl.innerHTML = '⏳ Starting…';
+    var prompt = byId('imagePrompt').value || '';
+    Native.submitImageJob(
+      requestId,
+      target.dataUrl, mimeFromDataUrl(target.dataUrl),
+      character.dataUrl, mimeFromDataUrl(character.dataUrl),
+      prompt, consent
+    );
+  });
+
+  // ---- Video submit ----
+  byId('videoSubmit').addEventListener('click', function(){
+    var resultEl = byId('videoResult');
+    var video = referenceVid.get();
+    var character = videoCharacterImg.get();
+    var consent = byId('videoConsent').checked;
+    if (!video || !character) {
+      resultEl.classList.add('show');
+      resultEl.innerHTML = '⚠️ Please upload both the reference video and the character image.';
+      return;
+    }
+    if (!consent) {
+      resultEl.classList.add('show');
+      resultEl.innerHTML = '⚠️ Please confirm you own this video/image or have consent to use them.';
+      return;
+    }
+    if (!window.Native || !Native.submitVideoJob) {
+      resultEl.classList.add('show');
+      resultEl.innerHTML = '⚠️ This feature only works inside the installed app.';
+      return;
+    }
+    var requestId = 'vid_' + (++jobCounter) + '_' + Date.now();
+    pendingJobs[requestId] = { resultId: 'videoResult', buttonId: 'videoSubmit' };
+    setButtonBusy('videoSubmit', true);
+    resultEl.classList.add('show');
+    resultEl.innerHTML = '⏳ Starting… this can take a few minutes.';
+    var prompt = byId('videoPrompt').value || '';
+    Native.submitVideoJob(
+      requestId,
+      video.dataUrl, mimeFromDataUrl(video.dataUrl),
+      character.dataUrl, mimeFromDataUrl(character.dataUrl),
+      prompt, '', consent
+    );
+  });
+
+  // ---- Missing-keys hint ----
+  function checkKeys(){
+    if (!window.Native || !Native.hasKeys) return;
+    try {
+      var keys = JSON.parse(Native.hasKeys());
+      if (!keys.gemini || !keys.replicate) {
+        var hero = document.querySelector('.hero');
+        if (hero) {
+          var missing = [];
+          if (!keys.gemini) missing.push('Gemini API key');
+          if (!keys.replicate) missing.push('Replicate API token');
+          var note = document.createElement('p');
+          note.style.cssText = 'color:#ffb86b;font-size:12px;margin:10px 0 0';
+          note.textContent = '⚙ Tap the settings icon above and add your ' + missing.join(' and ') + ' before creating.';
+          hero.appendChild(note);
+        }
+      }
+    } catch (e) {}
+  }
+  checkKeys();
+})();
+</script>
+</body>
+</html>
